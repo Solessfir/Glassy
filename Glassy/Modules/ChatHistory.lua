@@ -90,7 +90,6 @@ end
 function ChatHistory:Save()
   local history = {}
   if Core.db.profile.saveChatHistory ~= false then
-    local limit = Helpers.getScrollbackLimit()
     local previous = Core.db.char.chatHistory
     if self.restorePending and type(previous) == "table" then
       -- Some windows may still be waiting to restore or may not have been created yet.
@@ -100,6 +99,7 @@ function ChatHistory:Save()
     end
     eachChatWindow(function (chatFrame)
       local name = chatFrame:GetName()
+      local limit = Helpers.getScrollbackLimit(chatFrame)
       local saved = history[name]
       local estimatedTimes = saved and {}
       local lines = {}
@@ -152,7 +152,7 @@ function ChatHistory:Restore()
     local saved = history[chatFrame:GetName()]
     if type(saved) ~= "table" or slidingMessageFrame.state.didNativeBackfill or not chatFrame.historyBuffer then return end
 
-    local limit, count = Helpers.getScrollbackLimit(), chatFrame:GetNumMessages()
+    local limit, count = Helpers.getScrollbackLimit(chatFrame), chatFrame:GetNumMessages()
     local lines = savedLines(saved, limit)
     local last = lastMissingLine(lines, count, function (line, index)
       local text = chatFrame:GetMessageInfo(index)

@@ -11,6 +11,7 @@ local core = {
   db = {profile = {scrollbackLines = 100}},
   defaults = {profile = {scrollbackLines = 100}},
   Libs = {},
+  Components = {SlidingMessageFrameHelpers = {getScrollbackLimit = function () return 100 end}},
   Localize = function (_, text) return text end,
   GetModule = function (_, name) return name == "ChatCopy" and chatCopy or textProcessing end,
 }

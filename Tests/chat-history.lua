@@ -29,7 +29,8 @@ local core = {
   end,
   IsPratModuleEnabled = function (_, name) assert(name == "History"); return pratHistory end,
 }
-local constants, utils = {ENV = "retail", EVENTS = {}}, {hookPresentation = noop}
+-- Classic resizes the native buffer to the scrollback setting; Retail keeps Blizzard's capacity.
+local constants, utils = {ENV = "classic", EVENTS = {}}, {hookPresentation = noop}
 for _, path in ipairs({"Components/SlidingMessageFrame", "Components/SlidingMessageFrameNative", "Modules/ChatHistory"}) do
   assert(loadfile("Glassy/"..path..".lua"))("Glassy", {core, constants, utils})
 end
@@ -86,6 +87,7 @@ local function newWindow(name, entries, fields)
       return result
     end
   end
+  view.Hook = view.SecureHook
   view:HookNativeMessages(frame, false)
   local window = {active = true, chatFrame = frame, slidingMessageFrame = view}
   uiManager.state.windows[name] = window
@@ -297,4 +299,15 @@ assert(#view.state.incomingScrollbackMessages == 0 and frame:GetNumMessages() ==
   "Prat history ownership also suppresses date separators")
 pratHistory = false
 core.db.profile.chatHistoryDateSeparators = false
+local helpers = core.Components.SlidingMessageFrameHelpers
+constants.ENV = "retail"
+assert(helpers.getScrollbackLimit() == 128, "Retail ignores the scrollback setting and uses the native capacity")
+assert(helpers.getScrollbackLimit({GetMaxLines = function () return 256 end}) == 256,
+  "Retail follows each native buffer's real capacity")
+local resized = false
+core.Components.SlidingMessageFrameMixin.ConfigureScrollback({}, {SetMaxLines = function () resized = true end})
+assert(not resized, "Retail never resizes the native chat buffer, which would taint Blizzard chat")
+constants.ENV = "classic"
+assert(helpers.getScrollbackLimit() == core.db.profile.scrollbackLines)
+
 print("PASS: native persistent chat history retains timestamps, limits, secret safety, and restoration ownership")

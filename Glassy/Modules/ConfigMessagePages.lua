@@ -481,6 +481,8 @@ local function getMessageOptions()
             desc = "Number of recent messages kept per tab for copying and saved history. Glassy keeps up to 128 rendered messages for on-screen scrolling.\nDefault: "..
               Core.defaults.profile.scrollbackLines.."\nMin: 50\nMax: 2000",
             order = 6.2,
+            -- Retail and WoW Forever keep Blizzard's native chat history size to avoid tainting chat.
+            hidden = function () return Constants.ENV == "retail" end,
             min = 50,
             max = 2000,
             softMin = 128,

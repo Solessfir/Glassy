@@ -128,6 +128,9 @@ function SlidingMessageFrameMixin:ResetForChatFrame(chatFrame)
 end
 
 function SlidingMessageFrameMixin:ConfigureScrollback(chatFrame)
+  -- Resizing replaces the native history buffer's element table, which taints every later Blizzard AddMessage.
+  -- In battlegrounds that breaks Blizzard's join message batching, which then reposts the same message every frame.
+  if not Helpers.canResizeScrollback() then return end
   Utils.hookPresentation(self, chatFrame, "SetMaxLines", function (frame)
     self.hooks[chatFrame].SetMaxLines(frame, getScrollbackLimit())
   end, true)
@@ -353,7 +356,7 @@ end
 function SlidingMessageFrameMixin:LoadInitialMessages(chatFrame)
   if chatFrame == DEFAULT_CHAT_FRAME or not chatFrame.isDocked or (self.state.isCombatLog and not isCombatLogHidden()) then
     local messageCount = chatFrame:GetNumMessages()
-    local firstMessage = math.max(1, messageCount - getRenderedMessageLimit() + 1)
+    local firstMessage = math.max(1, messageCount - getRenderedMessageLimit(chatFrame) + 1)
     for i = firstMessage, messageCount do
       self:AddMessageAt(getReceivedAt(getHistoryEntry(chatFrame, i)), chatFrame, chatFrame:GetMessageInfo(i))
     end

@@ -30,6 +30,7 @@ local SlidingMessageFrameMixin = {}
 Core.Components.SlidingMessageFrameMixin = SlidingMessageFrameMixin
 
 local RENDERED_MESSAGE_LIMIT = 128
+local NATIVE_SCROLLBACK_LIMIT = 128
 local MESSAGE_UPDATE_BATCH_SIZE = 16
 local DEFAULT_UNREAD_ROW_HEIGHT = 24
 
@@ -52,13 +53,22 @@ local function getMessageBottomInset()
   return Constants.DOCK_HEIGHT + (tonumber(Core.db.profile.tabMessageSpacing) or Core.defaults.profile.tabMessageSpacing)
 end
 
-local function getScrollbackLimit()
+local function canResizeScrollback()
+  return Constants.ENV ~= "retail"
+end
+
+local function getScrollbackLimit(chatFrame)
+  -- Retail and WoW Forever keep Blizzard's native capacity; see ConfigureScrollback.
+  if not canResizeScrollback() then
+    chatFrame = chatFrame or _G.ChatFrame1
+    return chatFrame and chatFrame.GetMaxLines and chatFrame:GetMaxLines() or NATIVE_SCROLLBACK_LIMIT
+  end
   local limit = tonumber(Core.db.profile.scrollbackLines) or Core.defaults.profile.scrollbackLines
   return math.max(1, math.floor(limit))
 end
 
-local function getRenderedMessageLimit()
-  return math.min(getScrollbackLimit(), RENDERED_MESSAGE_LIMIT)
+local function getRenderedMessageLimit(chatFrame)
+  return math.min(getScrollbackLimit(chatFrame), RENDERED_MESSAGE_LIMIT)
 end
 
 local function getSlideEasing()
@@ -157,6 +167,7 @@ Core.Components.SlidingMessageFrameHelpers = {
   getMessageTopInset = getMessageTopInset,
   getMessageBottomInset = getMessageBottomInset,
   getScrollbackLimit = getScrollbackLimit,
+  canResizeScrollback = canResizeScrollback,
   getRenderedMessageLimit = getRenderedMessageLimit,
   getSlideEasing = getSlideEasing,
   getEditBoxEasing = getEditBoxEasing,
@@ -558,7 +569,7 @@ function SlidingMessageFrameMixin:ReloadMessagesFromChatFrame()
   self:ClearMessages()
 
   local messageCount = self.chatFrame:GetNumMessages()
-  local firstMessage = math.max(1, messageCount - getRenderedMessageLimit() + 1)
+  local firstMessage = math.max(1, messageCount - getRenderedMessageLimit(self.chatFrame) + 1)
   for index = firstMessage, messageCount do
     self:AddMessageAt(
       getReceivedAt(getHistoryEntry(self.chatFrame, index)),
@@ -643,7 +654,7 @@ function SlidingMessageFrameMixin:ReleaseOldestMessages(removeCount)
 end
 
 function SlidingMessageFrameMixin:ReleaseOverflowMessages()
-  return self:ReleaseOldestMessages(#self.state.messages - getRenderedMessageLimit())
+  return self:ReleaseOldestMessages(#self.state.messages - getRenderedMessageLimit(self.chatFrame))
 end
 
 function SlidingMessageFrameMixin:ScheduleLayoutRefresh(reprocessText)
@@ -692,7 +703,7 @@ function SlidingMessageFrameMixin:Update(incoming, reverse)
   self:CancelDynamicEditBoxLayout(true)
   local firstIncoming = 1
   local lastIncoming = #incoming
-  local renderedLimit = getRenderedMessageLimit()
+  local renderedLimit = getRenderedMessageLimit(self.chatFrame)
   if reverse then
     lastIncoming = math.min(lastIncoming, math.max(0, renderedLimit - #self.state.messages))
   else

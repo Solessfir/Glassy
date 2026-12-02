@@ -141,7 +141,7 @@ Use `/gl` to configure:
 - **Messages → Chat rules** supports alt-to-main labels, text substitutions, and ordered chat filters. Enter one rule per line, such as `Alt = Main`, `old => new`, or `hide|plain|blocked phrase`. Rules also support a limited set of Lua patterns.
 - Use **Messages → Chat utilities** to set sticky chat types, remember public channel colors by name, enable `/tt`, or start and stop Blizzard's chat and combat logs. Disk logging controls change the game's logging state directly. Sticky chat types are only available on clients without Blizzard's chat messaging lockdown, and `/tt` is unavailable during the lockdown.
 
-Glassy keeps its visible renderer bounded to 128 messages; the separate **Scrollback lines** setting controls retained history available for copying.
+Glassy keeps its visible renderer bounded to 128 messages; the separate **Scrollback lines** setting controls retained history available for copying. Retail and WoW Forever keep Blizzard's 128-line history instead, because resizing it there breaks Blizzard chat in battlegrounds.
 
 ## Compatibility setup
 

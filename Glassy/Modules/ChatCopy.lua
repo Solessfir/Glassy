@@ -68,8 +68,7 @@ end
 local function readChatFrame(chatFrame)
   local reverseLines = {}
   local bytesUsed = 0
-  local limit = tonumber(Core.db.profile.scrollbackLines) or Core.defaults.profile.scrollbackLines
-  limit = math.max(1, math.floor(limit))
+  local limit = Core.Components.SlidingMessageFrameHelpers.getScrollbackLimit(chatFrame)
   local count = chatFrame and chatFrame:GetNumMessages() or 0
   local first = math.max(1, count - limit + 1)
 
