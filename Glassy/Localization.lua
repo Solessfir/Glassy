@@ -327,6 +327,9 @@ local english = {
   MESSAGE_FONT_SIZE = "Message font size",
   EDIT_BOX_FONT_SIZE = "Edit box font size",
   EUI_SKIN_OFF = "Glassy's skin is turned off in EllesmereUI's Third-Party Addons options.",
+  LOCKDOWN_CHAT_KEYBINDINGS = "Chat shortcuts are unavailable during chat messaging lockdown. Type /i, /p, or /ra instead.",
+  LOCKDOWN_TELL_TARGET = "/tt is unavailable during chat messaging lockdown. Use /w with the player's name instead.",
+  STICKY_LOCKDOWN_UNAVAILABLE = "Unavailable on this game version: Blizzard's chat messaging lockdown blocks messages after an addon changes sticky chat types.",
 }
 
 local translations = {}

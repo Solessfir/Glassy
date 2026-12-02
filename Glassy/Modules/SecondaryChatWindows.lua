@@ -138,31 +138,71 @@ function UIManager:SaveSecondaryChatGroups()
       end
     end
   end
+  -- Keep members that could not be regrouped yet this session, unless they were grouped again since.
+  for _, layout in ipairs(self.pendingSecondaryChatGroups or {}) do
+    local entry
+    for _, existing in ipairs(saved) do
+      if existing.host == layout.host then entry = existing break end
+    end
+    if not entry then
+      entry = {host = layout.host, members = {}, selected = layout.selected}
+      saved[#saved + 1] = entry
+    end
+    for _, name in ipairs(layout.members) do
+      local window = self.state.windows[name]
+      local listed = false
+      for _, existing in ipairs(entry.members) do
+        if existing == name then listed = true break end
+      end
+      if not listed and not (window and window.secondaryGroup) then entry.members[#entry.members + 1] = name end
+    end
+    if #entry.members == 0 then
+      for index, existing in ipairs(saved) do
+        if existing == entry then table.remove(saved, index) break end
+      end
+    end
+  end
   Core.db.char.secondaryChatGroups = #saved > 0 and saved or nil
 end
 
 function UIManager:RestoreSecondaryChatGroups()
   local saved = Core.db.char.secondaryChatGroups
   if type(saved) ~= "table" then return end
-  local function savedFrame(name)
+  -- A window that no longer exists or is no longer persistent is dropped from the layout for good.
+  local function savedWindow(name)
     local window = type(name) == "string" and self.state.windows[name]
-    return window and window.active and isPersistent(window) and window.chatFrame or nil
+    return window and isPersistent(window) and window or nil
   end
+  local function savedFrame(name)
+    local window = savedWindow(name)
+    return window and window.active and window.chatFrame or nil
+  end
+  local pending = {}
   self.restoringSecondaryChatGroups = true
   for _, layout in ipairs(saved) do
-    local host = type(layout) == "table" and savedFrame(layout.host)
+    local host = type(layout) == "table" and savedWindow(layout.host) and layout.host
     if host and type(layout.members) == "table" then
+      local hostFrame = savedFrame(host)
+      local waiting = {}
       for _, name in ipairs(layout.members) do
-        local frame = savedFrame(name)
-        if frame then self:MoveChatToSecondaryWindow(frame, host) end
+        local frame = savedWindow(name) and name ~= host and savedFrame(name)
+        if frame and hostFrame then self:MoveChatToSecondaryWindow(frame, hostFrame) end
+        local member = savedWindow(name)
+        if member and name ~= host and not (member.secondaryGroup and member.secondaryGroup.host.chatFrame == hostFrame) then
+          waiting[#waiting + 1] = name
+        end
+      end
+      if #waiting > 0 then
+        pending[#pending + 1] = {host = host, members = waiting, selected = type(layout.selected) == "string" and layout.selected or nil}
       end
       local selected = savedFrame(layout.selected)
       local window = self:GetChatWindow(selected)
-      if window and window.secondaryGroup and window.secondaryGroup.host.chatFrame == host then
+      if window and window.secondaryGroup and window.secondaryGroup.host.chatFrame == hostFrame then
         self:SelectSecondaryTab(selected)
       end
     end
   end
   self.restoringSecondaryChatGroups = nil
+  self.pendingSecondaryChatGroups = #pending > 0 and pending or nil
   self:SaveSecondaryChatGroups()
 end

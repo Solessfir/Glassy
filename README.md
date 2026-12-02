@@ -80,7 +80,7 @@ The same reference is available in the **Shortcuts** section under **/gl → Abo
 | Alt + key | Use your WoW keybinding. Release Alt to resume typing. |
 | Shift-click a quest or item | Insert its link while chat is active. |
 
-Ctrl+U, Ctrl+K, and Ctrl+Y are unavailable during Blizzard's chat messaging lockdown.
+Ctrl+U, Ctrl+K, Ctrl+Y, and Glassy's chat keybindings are unavailable during Blizzard's chat messaging lockdown, which includes battlegrounds. Type the chat command, such as /i, instead.
 
 Enable **Edit box → Typing → Save slash-command history** to keep up to 32 recent commands per character across reloads. Recall them with Alt+Up or Alt+Down. Turning the setting off clears the saved list. Sent chat and protected commands stay in the game's own session history.
 
@@ -139,7 +139,7 @@ Use `/gl` to configure:
 - **Date separators** under **Messages → History**. They appear after Glassy restores history on login or reload.
 - **Messages → Chat alerts and sounds** offers alerts for your name or custom words, an on-screen popup, and sounds by chat type or numbered channel. These apply to live messages.
 - **Messages → Chat rules** supports alt-to-main labels, text substitutions, and ordered chat filters. Enter one rule per line, such as `Alt = Main`, `old => new`, or `hide|plain|blocked phrase`. Rules also support a limited set of Lua patterns.
-- Use **Messages → Chat utilities** to set sticky chat types, remember public channel colors by name, enable `/tt`, or start and stop Blizzard's chat and combat logs. Disk logging controls change the game's logging state directly.
+- Use **Messages → Chat utilities** to set sticky chat types, remember public channel colors by name, enable `/tt`, or start and stop Blizzard's chat and combat logs. Disk logging controls change the game's logging state directly. Sticky chat types are only available on clients without Blizzard's chat messaging lockdown, and `/tt` is unavailable during the lockdown.
 
 Glassy keeps its visible renderer bounded to 128 messages; the separate **Scrollback lines** setting controls retained history available for copying.
 

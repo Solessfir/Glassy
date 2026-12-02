@@ -229,6 +229,18 @@ assert(#group.members == 3 and shared.container:IsShown(), "Closing a grouped te
 assert(manager:SeparateChatTab(hostFrame))
 assert(not (host.secondaryGroup or member.secondaryGroup or second.secondaryGroup))
 assert(member.slidingMessageFrame.layout.parent == member.detachedLayout.container and not core.db.char.secondaryChatGroups)
+core.db.char.secondaryChatGroups = {{host = hostFrame:GetName(), members = {"MissingChatFrame"}}}
+manager:RestoreSecondaryChatGroups()
+assert(not core.db.char.secondaryChatGroups, "Windows that no longer exist are dropped from the layout")
+member.active = false
+core.db.char.secondaryChatGroups = {{host = hostFrame:GetName(), members = {memberFrame:GetName()}}}
+manager:RestoreSecondaryChatGroups()
+manager:SaveSecondaryChatGroups()
+local kept = core.db.char.secondaryChatGroups
+assert(kept and kept[1].host == hostFrame:GetName() and kept[1].members[1] == memberFrame:GetName(),
+  "A member that is not ready yet survives later saves")
+member.active = true
+manager.pendingSecondaryChatGroups = nil
 core.db.char.secondaryChatGroups = saved
 manager:RestoreSecondaryChatGroups()
 assert(host.secondaryGroup == member.secondaryGroup and manager:IsSecondaryTabSelected(memberFrame))

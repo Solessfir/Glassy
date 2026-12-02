@@ -130,13 +130,20 @@ local function chatKey(editBox)
   return table.concat({tostring(editBox:GetChatType()), tostring(editBox:GetChannelTarget()), tostring(editBox:GetTellTarget())}, ":")
 end
 
+-- A chat type set by addon code is tainted, and Blizzard blocks sending with it during the lockdown.
+local function refuseLockedSwitch()
+  if not isChatMessagingLocked() then return false end
+  Utils.notify(Core:Localize("Chat shortcuts are unavailable during chat messaging lockdown. Type /i, /p, or /ra instead."))
+  return true
+end
+
 -- Blizzard's own prefix handling keeps the typed text, so switching works like typing "/p " in front of it.
 -- With `toggle`, a switch that leaves an empty box in the same chat closes it like Escape.
 -- The switch decides, as Blizzard turns Party into Instance in a dungeon group and Reply into a whisper.
 -- Escape would also throw away typed text, so a draft stays.
 -- A refused switch (locked chat, a channel not joined, Reply with no whispers yet) leaves the box as it was.
 function EditBoxMixin:SwitchChat(target, toggle)
-  if isChatMessagingLocked() then
+  if refuseLockedSwitch() then
     return
   end
   local before = toggle and self:GetText() == "" and chatKey(self)
@@ -144,6 +151,12 @@ function EditBoxMixin:SwitchChat(target, toggle)
   if type(target) == "number" then
     switched = self:HandleChatType(self:GetText(), "/"..target, 0)
   else
+    -- Without a home group, Party and Raid mean the instance group's chat, even when that group is not a raid.
+    -- Blizzard redirects Raid only for instance raids and otherwise resets the box to Say when it next opens.
+    if (target == "PARTY" and not IsInGroup(LE_PARTY_CATEGORY_HOME) or target == "RAID" and not IsInRaid(LE_PARTY_CATEGORY_HOME))
+      and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then
+      target = "INSTANCE_CHAT"
+    end
     -- Reply reports success even with no one to reply to.
     switched = self:ProcessChatType(self:GetText(), target, 0)
       and (target ~= "REPLY" or ChatFrameUtil.GetLastTellTarget() ~= nil)
@@ -157,6 +170,8 @@ end
 
 -- Runs from Bindings.xml when no edit box has focus, so it only opens or resumes the box.
 function _G.GlassySwitchChat(target)
+  -- Opening the box anyway would leave it on Say, where a message meant for the group would go.
+  if refuseLockedSwitch() then return end
   local editBox = ChatFrameUtil.GetActiveWindow() or ChatFrameUtil.OpenChat()
   if editBox then
     EditBoxMixin.SwitchChat(editBox, target)

@@ -1,4 +1,4 @@
-local Core, Constants = unpack(select(2, ...))
+local Core, Constants, Utils = unpack(select(2, ...))
 local Utilities = Core:GetModule("ChatUtilities")
 
 local CHAT_TYPES = {
@@ -38,10 +38,21 @@ local function joinedChannels()
   return channels
 end
 
+-- Blizzard reads ChatTypeInfo sticky flags after each send. An addon-written flag taints the remembered
+-- chat type, and clients with chat messaging lockdown then block the next message.
+local function hasMessagingLockdown()
+  return _G.C_ChatInfo ~= nil and _G.C_ChatInfo.InChatMessagingLockdown ~= nil
+end
+
+local function inMessagingLockdown()
+  local check = _G.C_ChatInfo and _G.C_ChatInfo.InChatMessagingLockdown
+  return check ~= nil and check()
+end
+
 function Utilities:ApplyStickySettings(restore)
   self.stickyOverrides = self.stickyOverrides or {}
   local settings = Core.db.profile.stickyChatTypes or {}
-  local enabled = not restore and not Core:IsPratModuleEnabled("ChannelSticky")
+  local enabled = not restore and not Core:IsPratModuleEnabled("ChannelSticky") and not hasMessagingLockdown()
   for _, entry in ipairs(CHAT_TYPES) do
     local chatType = entry[1]
     local info = _G.ChatTypeInfo and _G.ChatTypeInfo[chatType]
@@ -152,6 +163,11 @@ function Utilities:WhisperTarget(text, editBox)
   if canaccessvalue and not canaccessvalue(name) then return end
   if name:find("[|%c]") or not readable(text) then return end
   text = type(text) == "string" and text or ""
+  -- A whisper opened by addon code cannot be sent during the lockdown.
+  if inMessagingLockdown() then
+    Utils.notify(Core:Localize("/tt is unavailable during chat messaging lockdown. Use /w with the player's name instead."))
+    return
+  end
   local util = _G.ChatFrameUtil
   local frame = editBox and editBox.chatFrame
   if util and util.SendTellWithMessage then
@@ -222,8 +238,12 @@ function Utilities:BuildOptions()
       set = function (_, value) Core.db.profile.whisperTarget = value; changed() end,
     },
     sticky = {type = "group", name = "Sticky chat types", inline = true, order = 3,
-      args = {description = {type = "description", order = 0,
-        name = "Keep the last chat type after sending, reset it, or leave its current behavior unchanged. Prat's ChannelSticky takes priority."}}},
+      args = {description = {type = "description", order = 0, name = function ()
+        if hasMessagingLockdown() then
+          return "Unavailable on this game version: Blizzard's chat messaging lockdown blocks messages after an addon changes sticky chat types."
+        end
+        return "Keep the last chat type after sending, reset it, or leave its current behavior unchanged. Prat's ChannelSticky takes priority."
+      end}}},
     logging = {type = "group", name = "Logging to disk", inline = true, order = 4, args = {
       description = {type = "description", order = 0,
         name = "These controls change the game's current logging state only. Chat is written to Logs/WoWChatLog.txt and combat to the game's combat log in Logs. Glassy does not start logging at login. Prat's ChatLog takes priority."},
@@ -234,7 +254,9 @@ function Utilities:BuildOptions()
     args.sticky.args[chatType] = {
       type = "select", name = label, order = index,
       values = {default = "Unchanged", sticky = "Keep chat type", reset = "Reset after sending"},
-      disabled = function () return not (_G.ChatTypeInfo and _G.ChatTypeInfo[chatType]) or Core:IsPratModuleEnabled("ChannelSticky") end,
+      disabled = function ()
+        return not (_G.ChatTypeInfo and _G.ChatTypeInfo[chatType]) or Core:IsPratModuleEnabled("ChannelSticky") or hasMessagingLockdown()
+      end,
       get = function () return Core.db.profile.stickyChatTypes[chatType] or "default" end,
       set = function (_, value) Core.db.profile.stickyChatTypes[chatType] = value ~= "default" and value or nil; changed() end,
     }

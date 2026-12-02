@@ -61,7 +61,10 @@ local core = {db = {profile = profile}, GetModule = function () return utilities
   Subscribe = function (_, _, callback) callbacks[#callbacks + 1] = callback end,
   Dispatch = function (_, key) for _, callback in ipairs(callbacks) do callback(key) end end}
 local constants = {EVENTS = {UPDATE_CONFIG = "config"}, ACTIONS = {UpdateConfig = function (key) return key end}}
-assert(loadfile("Glassy/Modules/ChatUtilities.lua"))("Glassy", {core, constants})
+local notices = {}
+core.Localize = function (_, text) return text end
+assert(loadfile("Glassy/Modules/ChatUtilities.lua"))("Glassy", {core, constants,
+  {notify = function (text) notices[#notices + 1] = text end}})
 utilities:OnEnable()
 assert(#writes == 0 and #loggingWrites == 0 and not SLASH_ACECONSOLE_TT1)
 assert(ChatTypeInfo.SAY.sticky == 1 and ChatTypeInfo.YELL.sticky == 0)
@@ -149,4 +152,22 @@ assert(ChatTypeInfo.SAY.sticky == 1 and ChatTypeInfo.YELL.sticky == 0, "Profile 
 utilities:OnDisable()
 assert(ChatTypeInfo.SAY.sticky == 7 and #loggingWrites == 1 and not utilities.targetCommand)
 core.db.profile = oldProfile
+
+-- Clients with chat messaging lockdown never receive sticky overrides, and /tt refuses during the lockdown.
+local locked = false
+C_ChatInfo = {InChatMessagingLockdown = function () return locked end}
+ChatTypeInfo.YELL.sticky = 0
+profile.stickyChatTypes.YELL = "sticky"
+utilities:ApplyStickySettings()
+assert(ChatTypeInfo.YELL.sticky == 0 and utilities:BuildOptions().args.sticky.args.YELL.disabled(),
+  "Lockdown clients must not write ChatTypeInfo sticky flags")
+profile.whisperTarget, locked = true, true
+local whisperCount = #whispers
+player, friendly, human, connected, character, realm = true, true, true, true, "Alice", "Realm"
+utilities:WhisperTarget("draft")
+assert(#whispers == whisperCount and #notices == 1, "/tt must refuse with a notice during the lockdown")
+player = false
+utilities:WhisperTarget("draft")
+assert(#notices == 1, "/tt without a valid target stays silent during the lockdown")
+C_ChatInfo = nil
 print("PASS: Opt-in sticky overrides, named channel colors, safe target drafts, command ownership, and explicit native logging")

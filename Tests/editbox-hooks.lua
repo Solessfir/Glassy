@@ -46,7 +46,11 @@ Core.Components.GradientBackgroundMixin = {
   Init = function (object) object.Init = function () end end,
 }
 assert(loadfile(editBoxFile or "Glassy/Components/EditBox.lua"))("Glassy", {Core, Constants, {}})
-assert(loadfile("Glassy/Components/EditBoxNative.lua"))("Glassy", {Core, Constants, {super = function () end}})
+local notices = {}
+C_ChatInfo = {}
+function Core:Localize(text) return text end
+assert(loadfile("Glassy/Components/EditBoxNative.lua"))("Glassy", {Core, Constants,
+  {super = function () end, notify = function (text) notices[#notices + 1] = text end}})
 assert(type(Core.Components.EditBoxMixin.Init) == "function", "EditBox native integration did not load")
 
 Core.db = {profile = {
@@ -151,6 +155,10 @@ local function check(b, target, closes, message)
   assert(escaped == closes, message)
   return b
 end
+LE_PARTY_CATEGORY_HOME, LE_PARTY_CATEGORY_INSTANCE = 1, 2
+local homeGroup, instanceGroup = true, false
+IsInGroup = function (category) return category == 1 and homeGroup or category == 2 and instanceGroup end
+IsInRaid = function (category) return category == 1 and homeGroup end
 check(chatBox("GUILD"), "GUILD", true, "The same chat shortcut did not close the open box")
 check(chatBox("GUILD", nil, nil, "brb"), "GUILD", false, "The same chat shortcut threw away a draft")
 assert(check(chatBox("GUILD"), "PARTY", false, "Another chat shortcut closed the box"):GetChatType() == "INSTANCE_CHAT")
@@ -163,10 +171,23 @@ check(chatBox("SAY"), "REPLY", false, "Reply with no whispers yet closed the box
 ChatFrameUtil.GetLastTellTarget = function () return "Bob", "WHISPER" end
 check(chatBox("WHISPER", nil, "Bob"), "REPLY", true, "Reply did not close a box already whispering the last teller")
 check(chatBox("WHISPER", nil, "Ann"), "REPLY", false, "Reply closed a box whispering someone else")
+homeGroup, instanceGroup = false, true
+assert(check(chatBox("SAY"), "RAID", false, "Raid closed the box"):GetChatType() == "INSTANCE_CHAT",
+  "Raid in a battleground group did not switch to instance chat")
+homeGroup, instanceGroup = true, false
+assert(check(chatBox("SAY"), "RAID", false, "Raid closed the box"):GetChatType() == "RAID")
 -- The binding runs only while no box has focus, so it opens or resumes the box and never closes it.
 box = chatBox("GUILD")
 ChatFrameUtil.GetActiveWindow = function () return box end
 GlassySwitchChat("GUILD")
 assert(not escaped, "The binding closed the box instead of resuming it")
+
+C_ChatInfo.InChatMessagingLockdown = function () return true end
+local opened = false
+ChatFrameUtil.GetActiveWindow = function () end
+ChatFrameUtil.OpenChat = function () opened = true end
+GlassySwitchChat("PARTY")
+assert(not opened and #notices == 1, "A locked shortcut must explain itself instead of opening the box on Say")
+C_ChatInfo = nil
 
 print("PASS: native hooks preserved; Prat works in both load orders; input follows Glassy visibility and keeps its chat association.")
