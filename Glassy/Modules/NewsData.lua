@@ -4,7 +4,7 @@ local Core = unpack(select(2, ...))
 -- luacheck: push ignore 631
 Core.NewsEntries = {
   {
-    name = "1.9.15 (unreleased)",
+    name = "1.9.15 (2026-12-02)",
     items = {[[
 Fixes
 

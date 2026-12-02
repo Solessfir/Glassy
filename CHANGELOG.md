@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.9.15 (unreleased)
+## 1.9.15 (2026-12-02)
 
 ### Fixes
 
