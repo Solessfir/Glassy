@@ -4,6 +4,14 @@ local Core = unpack(select(2, ...))
 -- luacheck: push ignore 631
 Core.NewsEntries = {
   {
+    name = "1.9.16 (2026-12-02)",
+    items = {[[
+Fixes
+
+- Battleground chat no longer repeats a "has joined the battle" message every frame with Lua errors in WoW Forever and Retail. Glassy no longer resizes Blizzard's chat history there, so the Scrollback lines setting is hidden on those clients.
+    ]]}
+  },
+  {
     name = "1.9.15 (2026-12-02)",
     items = {[[
 Fixes
