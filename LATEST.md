@@ -1,5 +1,6 @@
-# 1.9.16 (2026-12-02)
+# 1.9.17 (2026-12-04)
 
-## Fixes
+## What's new
 
-- Battleground chat no longer repeats a "has joined the battle" message every frame with Lua errors in WoW Forever and Retail. Glassy no longer resizes Blizzard's chat history there, so the Scrollback lines setting is hidden on those clients.
+- Detached chat windows can be resized: hover an unlocked detached window and drag the grip just outside its bottom-right corner. Locked windows hide the grip.
+- `/gl debug` now lists detached windows and their resize grips.
