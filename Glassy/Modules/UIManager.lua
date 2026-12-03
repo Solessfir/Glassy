@@ -121,6 +121,48 @@ function UIManager:CreateDetachedLayout(window)
   }
   window.detachedLayout = layout
   self.container:AddHoverRegion(container)
+
+  -- Blizzard's resize grip lives on the hidden native frame. Showing it with the dock keeps native sizing, saving and
+  -- lock handling; grouped member windows keep it hidden because the group host's size is used.
+  local grip = chatFrame.ResizeButton
+  if grip then
+    -- Messages reach the window's right edge and extend below the native frame, so the grip sits just outside the
+    -- message area's corner. This child of the container keeps the chat revealed while the cursor is on the grip.
+    local gripArea = CreateFrame("Frame", nil, container)
+    gripArea:SetSize(16, 16)
+    self.container:AddHoverRegion(gripArea)
+    local function updateGrip()
+      local messages = window.slidingMessageFrame or chatFrame
+      if layout.gripAnchor ~= messages then
+        layout.gripAnchor = messages
+        gripArea:ClearAllPoints()
+        gripArea:SetPoint("BOTTOMLEFT", messages, "BOTTOMRIGHT")
+      end
+      local visible = not chatFrame.isDocked and container:IsShown()
+      -- The dock's fade-out ends with alpha 1 before hiding, so its shown state matters as much as its alpha.
+      grip:SetAlpha(visible and (layout.dock:IsShown() and layout.dock:GetAlpha() or 0) or 1)
+      if layout.gripVisible == visible then return end
+      layout.gripVisible = visible
+      gripArea:SetShown(visible)
+      grip:SetIgnoreParentAlpha(visible)
+      -- An invisible grip on a docked or grouped native frame would still resize that hidden frame.
+      grip:EnableMouse(visible)
+      grip:SetFrameLevel(container:GetFrameLevel() + 20)
+      grip:ClearAllPoints()
+      if visible then
+        grip:SetAllPoints(gripArea)
+      else
+        grip:SetPoint("BOTTOMRIGHT", chatFrame.Background, "BOTTOMRIGHT")
+      end
+    end
+    layout.updateResizeGrip = updateGrip
+    hooksecurefunc(layout.dock, "SetAlpha", updateGrip)
+    layout.dock:HookScript("OnShow", updateGrip)
+    layout.dock:HookScript("OnHide", updateGrip)
+    container:HookScript("OnShow", updateGrip)
+    container:HookScript("OnHide", updateGrip)
+    updateGrip()
+  end
   layout.positionSubscription = Core:Subscribe(Constants.EVENTS.UPDATE_CONFIG, function (key)
     if key == "tabBarPosition" then updatePosition() end
   end)
@@ -180,6 +222,7 @@ function UIManager:RefreshChatFrameLayout(chatFrame)
   local slidingMessageFrame = window.slidingMessageFrame
   local editBox = window.editBox
   local layout = window.detachedLayout
+  if layout and layout.updateResizeGrip then layout.updateResizeGrip() end
   if chatFrame.isDocked then
     if editBox then editBox.glassySecondaryChatGroup = nil end
     local mainWindow = self:GetChatWindow(_G.ChatFrame1)

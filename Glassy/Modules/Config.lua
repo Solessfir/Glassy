@@ -648,6 +648,30 @@ function C:OnDebugCommand()
     )
   end
 
+  for _, name in ipairs(_G.CHAT_FRAMES or {}) do
+    local chatFrame = _G[name]
+    local window = chatFrame and not chatFrame.isDocked and uiManager:GetChatWindow(chatFrame)
+    local layout = window and window.detachedLayout
+    if layout then
+      local tab = _G[name.."Tab"]
+      report[#report + 1] = string.format("Detached %s (%s) locked=%s", name, tab and tab:GetText() or "?",
+        tostring(not not chatFrame.isLocked))
+      report[#report + 1] = "  Native: "..debugGeometry(chatFrame).." left="..debugNumber(chatFrame:GetLeft()).." right="..debugNumber(chatFrame:GetRight())
+      report[#report + 1] = "  Container: "..debugGeometry(layout.container)..
+        " left="..debugNumber(layout.container:GetLeft()).." right="..debugNumber(layout.container:GetRight())
+      local messages = window.slidingMessageFrame
+      if messages then
+        report[#report + 1] = "  Messages: "..debugGeometry(messages).." left="..debugNumber(messages:GetLeft()).." right="..debugNumber(messages:GetRight())
+      end
+      local grip = chatFrame.ResizeButton
+      appendDebugRegion(report, "  Grip", grip)
+      if grip then
+        report[#report + 1] = string.format("  Grip: left=%s right=%s mouse=%s ignoreParentAlpha=%s",
+          debugNumber(grip:GetLeft()), debugNumber(grip:GetRight()), tostring(grip:IsMouseEnabled()), tostring(grip:IsIgnoringParentAlpha()))
+      end
+    end
+  end
+
   local messageFrame = uiManager:GetVisibleSlidingMessageFrame(_G.SELECTED_CHAT_FRAME)
   if messageFrame then
     local overlay = messageFrame.overlay
