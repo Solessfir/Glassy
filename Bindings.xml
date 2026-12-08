@@ -12,4 +12,16 @@
 	<Binding name="GLASSY_CHAT_CHANNEL3" category="BINDING_HEADER_GLASSY">GlassySwitchChat(3)</Binding>
 	<Binding name="GLASSY_CHAT_CHANNEL4" category="BINDING_HEADER_GLASSY">GlassySwitchChat(4)</Binding>
 	<Binding name="GLASSY_CHAT_CHANNEL5" category="BINDING_HEADER_GLASSY">GlassySwitchChat(5)</Binding>
+	<Binding name="GLASSY_CHAT_TAB1" category="BINDING_HEADER_GLASSY">GlassySelectTab(1)</Binding>
+	<Binding name="GLASSY_CHAT_TAB2" category="BINDING_HEADER_GLASSY">GlassySelectTab(2)</Binding>
+	<Binding name="GLASSY_CHAT_TAB3" category="BINDING_HEADER_GLASSY">GlassySelectTab(3)</Binding>
+	<Binding name="GLASSY_CHAT_TAB4" category="BINDING_HEADER_GLASSY">GlassySelectTab(4)</Binding>
+	<Binding name="GLASSY_CHAT_TAB5" category="BINDING_HEADER_GLASSY">GlassySelectTab(5)</Binding>
+	<Binding name="GLASSY_CHAT_TAB6" category="BINDING_HEADER_GLASSY">GlassySelectTab(6)</Binding>
+	<Binding name="GLASSY_CHAT_TAB7" category="BINDING_HEADER_GLASSY">GlassySelectTab(7)</Binding>
+	<Binding name="GLASSY_CHAT_TAB8" category="BINDING_HEADER_GLASSY">GlassySelectTab(8)</Binding>
+	<Binding name="GLASSY_CHAT_TAB9" category="BINDING_HEADER_GLASSY">GlassySelectTab(9)</Binding>
+	<Binding name="GLASSY_CHAT_TAB10" category="BINDING_HEADER_GLASSY">GlassySelectTab(10)</Binding>
+	<Binding name="GLASSY_CHAT_TAB_PREV" category="BINDING_HEADER_GLASSY">GlassySelectTab("PREV")</Binding>
+	<Binding name="GLASSY_CHAT_TAB_NEXT" category="BINDING_HEADER_GLASSY">GlassySelectTab("NEXT")</Binding>
 </Bindings>

@@ -158,6 +158,9 @@ Core:RegisterCompactTranslations("ptBR", {
   EUI_SKIN_ACTIVE = "As janelas, as cores dos rótulos e a fonte padrão do Glassy seguem o estilo dele.",
   EUI_SKIN_OFF = "O visual do Glassy está desativado nas opções de addons de terceiros do EllesmereUI.",
   NEWER_VERSION_AVAILABLE = "Uma versão mais recente está disponível: %s",
+  TAB_NUMBER = "Aba %d",
+  PREVIOUS_TAB = "Aba anterior",
+  NEXT_TAB = "Próxima aba",
 }, function(label)
   return label and ("Configurar: " .. label .. ".") or "Configurar esta opção."
 end)

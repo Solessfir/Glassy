@@ -160,6 +160,9 @@ Core:RegisterCompactTranslations("frFR", {
   LOGGING_TO_DISK = "Journalisation sur disque",
   CHAT_LOGGING = "Journal des discussions",
   COMBAT_LOGGING = "Journal de combat",
+  TAB_NUMBER = "Onglet %d",
+  PREVIOUS_TAB = "Onglet précédent",
+  NEXT_TAB = "Onglet suivant",
 }, function(label)
   return label and ("Configurer : " .. label .. ".") or "Configurer ce paramètre."
 end)

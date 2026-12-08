@@ -144,6 +144,9 @@ Core:RegisterCompactTranslations("zhCN", {
   EUI_SKIN_ACTIVE = "Glassy 的窗口、标签颜色和默认字体会跟随它的风格。",
   EUI_SKIN_OFF = "已在 EllesmereUI 的第三方插件选项中关闭 Glassy 的皮肤。",
   NEWER_VERSION_AVAILABLE = "有新版本可用：%s",
+  TAB_NUMBER = "标签页 %d",
+  PREVIOUS_TAB = "上一个标签页",
+  NEXT_TAB = "下一个标签页",
 }, function(label)
   return label and ("设置“" .. label .. "”。") or "配置此选项。"
 end)

@@ -161,6 +161,87 @@ function ChatDockMixin:SelectVisibleFallback()
   FCF_SelectDockFrame(selectedFrame)
 end
 
+function ChatDockMixin:SelectTab(target)
+  if self.tabDrag then
+    return false
+  end
+
+  local orderedFrames = self:GetOrderedDockFrames()
+  local count = #orderedFrames
+  if count == 0 then
+    return false
+  end
+
+  local targetFrame
+  if type(target) == "number" then
+    targetFrame = orderedFrames[target]
+  elseif target == "PREV" or target == "NEXT" then
+    local dock = _G.GENERAL_CHAT_DOCK or GENERAL_CHAT_DOCK
+    local getSelected = _G.FCFDock_GetSelectedWindow or FCFDock_GetSelectedWindow
+    local selected = dock and (getSelected and getSelected(dock) or dock.selected)
+    local currentIndex
+    for index, frame in ipairs(orderedFrames) do
+      if frame == selected then
+        currentIndex = index
+        break
+      end
+    end
+    local nextIndex = target == "NEXT"
+      and (currentIndex and (currentIndex % count + 1) or 1)
+      or (currentIndex and ((currentIndex - 2) % count + 1) or count)
+    targetFrame = orderedFrames[nextIndex]
+  end
+
+  if targetFrame == nil then
+    return false
+  end
+  if Constants.ENV == "retail" and targetFrame == _G.ChatFrame2 and _G.InCombatLockdown and _G.InCombatLockdown() then
+    return false
+  end
+
+  if Constants.ENV ~= "retail" then
+    _G.SELECTED_CHAT_FRAME = targetFrame
+  end
+  local selectDockFrame = _G.FCF_SelectDockFrame or FCF_SelectDockFrame
+  if selectDockFrame then
+    selectDockFrame(targetFrame)
+  end
+  if _G.FCF_StopAlertFlash then
+    _G.FCF_StopAlertFlash(targetFrame)
+  end
+
+  if self.Show then
+    self:Show()
+    if not (self.state and self.state.mouseOver) and self.UpdateAutomaticVisibility then
+      self:UpdateAutomaticVisibility()
+    end
+  end
+
+  local manager = Core.GetModule and Core:GetModule("UIManager", true)
+  local smf = manager and manager.GetSlidingMessageFrame and manager:GetSlidingMessageFrame(targetFrame)
+  if smf and smf.state then
+    if smf.CancelMessageHideTimer then
+      smf:CancelMessageHideTimer(true)
+    end
+    for _, message in ipairs(smf.state.messages or {}) do
+      message:Show()
+    end
+    if smf.overlay and not smf.state.scrollAtBottom and not smf.detailsEmbedHost then
+      smf.overlay:Show()
+    end
+    if not smf.state.mouseOver and not smf.state.typing then
+      if smf.ScheduleVisibleMessageHides then
+        smf:ScheduleVisibleMessageHides()
+      end
+      if smf.overlay and not smf.state.editBoxVisible and not smf.state.scrollAtBottom and not smf.detailsEmbedHost then
+        smf.overlay:HideDelay(Core.db.profile.chatHoldTime)
+      end
+    end
+  end
+
+  return true
+end
+
 function ChatDockMixin:UpdateTabVisualStates()
   if self.UpdateTabSelection then self:UpdateTabSelection() end
   for _, chatFrame in ipairs(GENERAL_CHAT_DOCK.DOCKED_CHAT_FRAMES) do

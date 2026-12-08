@@ -330,6 +330,9 @@ local english = {
   LOCKDOWN_CHAT_KEYBINDINGS = "Chat shortcuts are unavailable during chat messaging lockdown. Type /i, /p, or /ra instead.",
   LOCKDOWN_TELL_TARGET = "/tt is unavailable during chat messaging lockdown. Use /w with the player's name instead.",
   STICKY_LOCKDOWN_UNAVAILABLE = "Unavailable on this game version: Blizzard's chat messaging lockdown blocks messages after an addon changes sticky chat types.",
+  TAB_NUMBER = "Tab %d",
+  PREVIOUS_TAB = "Previous tab",
+  NEXT_TAB = "Next tab",
 }
 
 local translations = {}

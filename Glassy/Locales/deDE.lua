@@ -163,6 +163,9 @@ Core:RegisterCompactTranslations("deDE", {
   LOGGING_TO_DISK = "Protokollierung in Dateien",
   CHAT_LOGGING = "Chatprotokollierung",
   COMBAT_LOGGING = "Kampfprotokollierung",
+  TAB_NUMBER = "Tab %d",
+  PREVIOUS_TAB = "Vorheriger Tab",
+  NEXT_TAB = "Nächster Tab",
 }, function(label)
   return label and (label .. " konfigurieren.") or "Diese Einstellung konfigurieren."
 end)

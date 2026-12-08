@@ -117,12 +117,30 @@ for channel = 1, 5 do
   CHAT_BINDINGS["GLASSY_CHAT_CHANNEL"..channel] = channel
 end
 
+-- Bindings.xml actions mapped to a docked tab index, or relative direction.
+local TAB_BINDINGS = {
+  GLASSY_CHAT_TAB_PREV = "PREV",
+  GLASSY_CHAT_TAB_NEXT = "NEXT",
+}
+for index = 1, 10 do
+  TAB_BINDINGS["GLASSY_CHAT_TAB"..index] = index
+end
+
+local function localize(text)
+  return Core.Localize and Core:Localize(text) or text
+end
+
 BINDING_HEADER_GLASSY = "Glassy"
 for action, target in pairs(CHAT_BINDINGS) do
   _G["BINDING_NAME_"..action] = type(target) == "number"
     and string.format("%s %d", _G.CHANNEL or "Channel", target)
     -- The labels of Blizzard's chat menu, which has no officer entry.
     or _G[target.."_MESSAGE"] or _G["CHAT_MSG_"..target] or target
+end
+for action, target in pairs(TAB_BINDINGS) do
+  _G["BINDING_NAME_"..action] = type(target) == "number"
+    and string.format(localize("Tab %d"), target)
+    or localize(target == "PREV" and "Previous tab" or "Next tab")
 end
 
 -- What the box sends to, as Blizzard resolved it.
@@ -176,6 +194,16 @@ function _G.GlassySwitchChat(target)
   if editBox then
     EditBoxMixin.SwitchChat(editBox, target)
   end
+end
+
+-- Runs from Bindings.xml when no edit box has focus, and from OnKeyDown while typing.
+function _G.GlassySelectTab(target)
+  local manager = Core.GetModule and Core:GetModule("UIManager", true)
+  local dock = manager and manager.dock
+  if dock and dock.SelectTab then
+    return dock:SelectTab(target)
+  end
+  return false
 end
 
 local function getLeftTextPadding()
@@ -356,10 +384,16 @@ function EditBoxMixin:Init(parent, useParentWidth)
 
   super(self).HookScript(self, "OnKeyDown", function (editBox, key)
     setPropagateKeyboardInput(editBox, false)
-    -- Key bindings never fire while the box has focus, so look up chat bindings here.
-    local chatTarget = CHAT_BINDINGS[GetBindingAction(CreateKeyChordStringUsingMetaKeyState(key)) or ""]
+    -- Key bindings never fire while the box has focus, so look up Glassy's bindings here.
+    local action = GetBindingAction(CreateKeyChordStringUsingMetaKeyState(key)) or ""
+    local chatTarget = CHAT_BINDINGS[action]
     if chatTarget then
       editBox:SwitchChat(chatTarget, true)
+      return
+    end
+    local tabTarget = TAB_BINDINGS[action]
+    if tabTarget then
+      _G.GlassySelectTab(tabTarget)
       return
     end
     if IsAltKeyDown() and not IsControlKeyDown() then

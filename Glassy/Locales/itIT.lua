@@ -160,6 +160,9 @@ Core:RegisterCompactTranslations("itIT", {
   EUI_SKIN_ACTIVE = "Le finestre, i colori delle etichette e il carattere predefinito di Glassy seguono il suo stile.",
   EUI_SKIN_OFF = "La skin di Glassy è disattivata nelle opzioni degli addon di terze parti di EllesmereUI.",
   NEWER_VERSION_AVAILABLE = "È disponibile una versione più recente: %s",
+  TAB_NUMBER = "Scheda %d",
+  PREVIOUS_TAB = "Scheda precedente",
+  NEXT_TAB = "Scheda successiva",
 }, function(label)
   return label and ("Configura: " .. label .. ".") or "Configura questa impostazione."
 end)

@@ -162,6 +162,9 @@ local values = {
   LOGGING_TO_DISK = "Registro en disco",
   CHAT_LOGGING = "Registro del chat",
   COMBAT_LOGGING = "Registro de combate",
+  TAB_NUMBER = "Pestaña %d",
+  PREVIOUS_TAB = "Pestaña anterior",
+  NEXT_TAB = "Pestaña siguiente",
 }
 
 local function describe(label)

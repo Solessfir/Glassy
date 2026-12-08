@@ -84,7 +84,7 @@ Ctrl+U, Ctrl+K, Ctrl+Y, and Glassy's chat keybindings are unavailable during Bli
 
 Enable **Edit box → Typing → Save slash-command history** to keep up to 32 recent commands per character across reloads. Recall them with Alt+Up or Alt+Down. Turning the setting off clears the saved list. Sent chat and protected commands stay in the game's own session history.
 
-Keys for switching the channel (Say, Yell, Party, Raid, Instance, Guild, Officer, Reply and channels 1-5) can be set under **Options → Keybindings → Glassy**. They are unbound by default. While typing, they keep the text you have written; otherwise they open chat in that channel. Pressing the key of the channel you are already in closes an empty chat box, like Escape.
+Keys for switching the channel (Say, Yell, Party, Raid, Instance, Guild, Officer, Reply and channels 1-5) and selecting docked tabs (Tabs 1-10, Previous tab, Next tab) can be set under **Options → Keybindings → Glassy**. They are unbound by default. While typing, channel keys keep the text you have written; otherwise they open chat in that channel. Pressing the key of the channel you are already in closes an empty chat box, like Escape. Tab keys follow your visible tab order and work both while typing and when chat is closed.
 
 ### Chat tabs and history
 
