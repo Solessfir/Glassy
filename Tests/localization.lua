@@ -49,6 +49,19 @@ for _, locale in ipairs({"deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR",
     locale .. " must translate the alias hint without changing the command")
 end
 
+local german = loadLocale("deDE")
+assert(german:Localize("Prat's ChannelColorMemory") == "Prat's ChannelColorMemory", "Fragments must not replace parts of words")
+assert(german:Localize("|cffffd100Version:|r 1") == "|cffffd100"..german:Localize("Version:").."|r 1")
+local keepHistory = german:Localize("Restored Prat history is displayed by Glassy.")
+assert(german:Localize(keepHistory) == keepHistory, "Localizing twice must not change a translation")
+local french = loadLocale("frFR")
+assert(french:Localize("|cffff8080EllesmereUI Chat is enabled.|r\nCombat Log")
+  == "|cffff8080"..french:Localize("EllesmereUI Chat is enabled.").."|r\n"..french:Localize("Combat Log"),
+  "A shorter entry must not rewrite a name kept by a longer translation")
+assert(german:Localize("Off") == "Aus" and german:Localize("Off Topic") == "Off Topic", "Short labels must not replace fragments")
+assert(german:Localize("Sets the font size of chat messages.\nDefault: 13\nMin: 1\nMax: 100")
+  :find("\nStandard: 13\nMin.: 1\nMax.: 100", 1, true), "Generated descriptions must keep the default value on its own line")
+
 local options = {
   name = "General",
   desc = function() return "Open settings" end,

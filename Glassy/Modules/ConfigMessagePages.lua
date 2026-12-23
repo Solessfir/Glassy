@@ -31,8 +31,10 @@ local function chatOption(key, name, desc, order, pratModule, dependency)
       if Core:IsPratModuleEnabled(pratModule) then
         return Core:Localize(desc).."\n"..string.format(Core:Localize("Prat’s %s module controls this setting."), pratModule)
       end
-      return desc
+      return Core:Localize(desc)
     end or desc,
+    -- The function already localizes; a second pass would translate the Prat module name.
+    descLocalized = pratModule and true or nil,
     order = order,
     disabled = pratModule and function ()
       return Core:IsPratModuleEnabled(pratModule) or (dependency and not Core.db.profile[dependency])

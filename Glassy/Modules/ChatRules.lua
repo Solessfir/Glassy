@@ -60,7 +60,7 @@ end
 local PATTERN_ERROR = "Invalid or unsupported Lua pattern. Use at most one repetition (*, +, -, or ?), without balanced matches or backreferences."
 
 local function parse(source, kind, patterns)
-  if not plainString(source) or #source > MAX_SOURCE then return {}, "Use at most 16384 bytes." end
+  if not plainString(source) or #source > MAX_SOURCE then return {}, Core:Localize("Use at most 16384 bytes.") end
   local entries, lineNumber = {}, 0
   for sourceLine in (source.."\n"):gmatch("([^\n]*)\n") do
     lineNumber = lineNumber + 1
@@ -85,7 +85,7 @@ local function parse(source, kind, patterns)
         problem = "Use nonempty names without brackets."
       elseif kind == "substitutions" and patterns and not validPattern(first) then problem = PATTERN_ERROR end
       if #entries >= MAX_RULES then problem = "Use at most 100 rules." end
-      if problem then return entries, "Line "..lineNumber..": "..problem end
+      if problem then return entries, string.format(Core:Localize("Line %d: %s"), lineNumber, Core:Localize(problem)) end
       if kind == "alts" then entries[#entries + 1] = {Utils.lower(trim(first)), trim(second)}
       elseif kind == "filters" then entries[#entries + 1] = {first, second, third}
       else entries[#entries + 1] = {first, second} end

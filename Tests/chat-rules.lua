@@ -11,6 +11,7 @@ local secret = setmetatable({}, {__tostring = function () error("Protected value
 canaccessvalue = function (value) return value ~= secret end
 local profile, enabled, modules, updates = {}, {}, {ChatRules = {}, TextProcessing = {}, MessageFormatting = {}}, {}
 local core = {db = {profile = profile}}
+function core:Localize(text) return text end
 function core:GetModule(name) return assert(modules[name], name) end
 function core:IsPratModuleEnabled(name) return enabled[name] end
 function core:Dispatch(key) updates[#updates + 1] = key end

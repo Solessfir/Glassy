@@ -253,7 +253,8 @@ function Utilities:BuildOptions()
     local chatType, label = entry[1], entry[2]
     args.sticky.args[chatType] = {
       type = "select", name = label, order = index,
-      values = {default = "Unchanged", sticky = "Keep chat type", reset = "Reset after sending"},
+      values = {default = Core:Localize("Unchanged"), sticky = Core:Localize("Keep chat type"),
+        reset = Core:Localize("Reset after sending")},
       disabled = function ()
         return not (_G.ChatTypeInfo and _G.ChatTypeInfo[chatType]) or Core:IsPratModuleEnabled("ChannelSticky") or hasMessagingLockdown()
       end,

@@ -333,10 +333,227 @@ local english = {
   TAB_NUMBER = "Tab %d",
   PREVIOUS_TAB = "Previous tab",
   NEXT_TAB = "Next tab",
+  DEFAULT_VALUE = "\nDefault: ",
+  MIN_VALUE = "\nMin: ",
+  MAX_VALUE = "\nMax: ",
+  SECONDS = " seconds",
+  READY_CHECK = "Ready check",
+  CHECKBOX_LABEL = "Checkbox",
+  CUSTOM_WORDS_DESC = "Case-insensitive whole words or phrases, separated by commas or new lines.",
+  CHANNEL_SOUNDS_DESC = "Choose sounds for incoming and outgoing messages. Blizzard retains incoming whisper sounds. Enabled Prat modules take precedence.",
+  CHANNEL_LABEL = "Channel",
+  CHAT_RULES_DESC = "These features apply to Glassy's chat display. Active Prat AltNames, Substitutions, and CustomFilters modules take precedence for their matching feature.",
+  SHOW_MAIN_NAMES_DESC = "Append a main name to mapped player links.",
+  ALT_MAIN_MAPPINGS_DESC = "One Alt = Main mapping per line. Names ignore case. Use Name-Realm for a specific realm; an unqualified alt matches that name on any realm. Exact realm mappings take precedence.",
+  SUBSTITUTE_TEXT_DESC = "Replace ordinary displayed text while preserving links, textures, and protected names. Original messages remain available for copying and filtering.",
+  LUA_PATTERN_SUBSTITUTIONS_DESC = "Interpret searches as case-sensitive Lua patterns with at most one repetition (*, +, -, or ?), without balanced matches or backreferences. Patterns skip text spans longer than 512 bytes. Replacements are always literal text.",
+  SUBSTITUTIONS_DESC = "One text => replacement per line, applied in order. Matching is case-sensitive. Empty replacements remove matches. Pipes and control characters are not accepted. At most 100 replacements per rule and text span.",
+  ENABLE_FILTER_RULES_DESC = "Filter Glassy's displayed messages using the original visible text, including link labels. Blocked phrases continue to apply.",
+  FILTER_RULES_DESC = "One hide|plain|text, keep|plain|text, hide|pattern|pattern, or keep|pattern|pattern rule per line. The first match wins. Plain matches ignore case and repeated whitespace. Patterns are case-sensitive, allow at most one repetition, forbid balanced matches and backreferences, and skip messages longer than 512 visible bytes. Keep rules cannot override blocked phrases. Example: hide|plain|buy gold",
+  RULE_SOURCE_LIMIT = "Use at most 16384 bytes.",
+  RULE_LINE_PROBLEM = "Line %d: %s",
+  RULE_PATTERN_ERROR = "Invalid or unsupported Lua pattern. Use at most one repetition (*, +, -, or ?), without balanced matches or backreferences.",
+  RULE_FILTER_SYNTAX = "Use hide|plain|text, keep|plain|text, hide|pattern|pattern, or keep|pattern|pattern.",
+  RULE_MATCH_LIMIT = "Use a nonempty match of at most 256 bytes without control characters.",
+  RULE_ALT_SYNTAX = "Use Alt = Main, with names up to 256 bytes.",
+  RULE_SUBSTITUTION_SYNTAX = "Use text => replacement, with fields up to 256 bytes.",
+  RULE_PLAIN_TEXT = "Use plain text without pipes or control characters.",
+  RULE_NAMES = "Use nonempty names without brackets.",
+  RULE_COUNT_LIMIT = "Use at most 100 rules.",
+  LOGGING_TO_DISK_DESC = "These controls change the game's current logging state only. Chat is written to Logs/WoWChatLog.txt and combat to the game's combat log in Logs. Glassy does not start logging at login. Prat's ChatLog takes priority.",
+  REMEMBER_PUBLIC_CHANNEL_COLORS_DESC = "Remember colors by the joined channel's name when its number changes. Prat's ChannelColorMemory takes priority.",
+  WHISPER_TARGET_WITH_TT_DESC = "Use /tt to open a whisper to a friendly player target, optionally with draft text. Does not send the message. An existing /tt command or Prat's TellTarget takes priority.",
+  STICKY_CHAT_TYPES_DESC = "Keep the last chat type after sending, reset it, or leave its current behavior unchanged. Prat's ChannelSticky takes priority.",
+  STICKY_KEEP = "Keep chat type",
+  STICKY_RESET = "Reset after sending",
+  UNCHANGED_LABEL = "Unchanged",
+  BNET_WHISPER = "Battle.net whisper",
+  PUBLIC_CHANNELS = "Public channels",
+  EMOTE_LABEL = "Emote",
+  WHISPER_LABEL = "Whisper",
+  DRAG_MOVE_WINDOW = "Drag to move the window",
+  DRAG_SEPARATE_TAB = "Drag to separate the tab",
+  MOVE_TO_SECONDARY = "Move to secondary window",
+  GLASSY_SETTINGS = "Glassy settings",
+  COPY_URL_TITLE = "Glassy: Copy URL",
+  CENTER_LABEL = "Center",
+  LEFT_LABEL = "Left",
+  RIGHT_LABEL = "Right",
+  OFF_LABEL = "Off",
+  SLIDE_LABEL = "Slide",
+  GROW_LABEL = "Grow",
+  CLASSIC_LABEL = "Classic",
+  FRAMED_LABEL = "Framed",
+  GLOSSY_LABEL = "Glossy",
+  MINIMAL_LABEL = "Minimal",
+  PILL_LABEL = "Pill",
+  SOLID_LABEL = "Solid",
+  UNDERLINE_LABEL = "Underline",
+  USE_UI_FONT = "Use UI font",
+  INSIDE_CHAT = "Inside chat",
+  PRAT_CONTROLS_SETTING = "Prat’s %s module controls this setting.",
+  CHANNEL_LABEL_LIMIT = "Use plain text without brackets, up to 64 bytes.",
+  START_FROM_DESC = "Copy Glassy settings into a separate profile. Chat history and native filters are unchanged. Tab order, selected tab, and per-tab timestamps start from defaults.",
+  DEFAULTS_LABEL = "Defaults",
+  REPLACE_FROM_CONFIRM = "Replace profile '%s' with settings from '%s'? All characters using the current profile will receive these settings.",
+  REPLACE_IMPORT_CONFIRM = "Replace profile '%s'? All characters using it will receive the imported settings.",
+  RESET_PROFILE_CONFIRM = "Reset profile '%s'? All characters using it will lose its current settings.",
+  USE_EXISTING_PROFILE_DESC = "Use an existing profile directly. Changes are shared with every character using that profile.",
+  USE_EXISTING_PROFILE = "Use existing profile",
+  REPLACE_CURRENT_FROM_DESC = "Overwrite the current profile with another profile's settings, affecting every character sharing the current profile.",
+  REPLACE_CURRENT_FROM = "Replace current from",
+  MANAGE_PROFILES = "Manage profiles",
+  CREATE_USE_PROFILE = "Create and use profile",
+  NEW_PROFILE_DESC = "Enter a unique name. Creating a profile keeps the source profile unchanged.",
+  NEW_PROFILE = "New profile",
+  START_FROM = "Start from",
+  ALIAS_REMOVED = "Alias removed.",
+  ALIAS_TARGET_UNAVAILABLE = "Alias target is unavailable.",
+  ALIASES_LOCKDOWN = "Aliases are unavailable during chat messaging lockdown.",
+  ALIAS_ENTER = "Enter an alias such as /rld = /reload.",
+  ALIASES_DISABLED = "Slash aliases are disabled in Glassy settings.",
+  ALIAS_IN_USE = "That slash command is already in use.",
+  UNALIAS_USAGE = "Usage: /unalias shortcut",
+  COPY_NAME = "Copy name",
+  INVITE_LABEL = "Invite",
+  YOU_LABEL = "You",
+  COMBAT_LOG_POSITION_DESC = "Choose where the Combat Log filters appear while the Combat Log tab is selected.",
+  COMMAND_ALIAS = "Create a shortcut for a slash command",
+  COMMAND_LIST_ALIASES = "List saved shortcuts",
+  COMMAND_TELL_TARGET = "Whisper your player target when enabled in Messages",
+  COMMAND_UNALIAS = "Remove a shortcut",
+  PRAT_SUPPLIES = "Prat currently supplies these features:",
+  PRAT_DISABLE_MATCHING = "Disable the matching Prat modules and reload to use Glassy's settings under Messages.",
+  PRAT_KEEP_SCROLLBACK = "To keep existing scrollback, turn on Save chat history in Glassy and reload once with Prat History still enabled. Then disable Prat History and reload again.",
+  PRAT_CHAT_FEATURES = "Prat chat features",
+  ANIMATION_LABEL = "Animation",
+  ANIMATIONS_LABEL = "Animations",
+  ALIAS_EDIT_DESC = "Select a saved alias to edit it, or New alias to create one. Changing the shortcut name creates a separate alias.",
+  SLASH_ALIASES_DESC = "Use shortcuts for slash commands. Turning this off keeps your saved shortcuts.",
+  SLASH_ALIASES = "Slash aliases",
+  EDIT_STYLE_DESC = "Choose a plain background, faded edges with a chat-colored line, or a rounded chat-colored border.",
+  STYLE_LABEL = "Style",
+  COMPLETE_NAMES_DESC = "Complete a unique player name from recent chat.",
+  COMPLETE_NAMES = "Complete player names with Tab",
+  EMOTE_PICKER_DESC = "Add a button that inserts Twemoji codes in the edit box. Enable emotes under Messages first.",
+  EMOTE_PICKER = "Emote picker",
+  TYPING_LABEL = "Typing",
+  SAVE_COMMAND_HISTORY_DESC = "Keep up to 32 recent slash commands for this character. Recall them with Alt+Up or Alt+Down. Turning this off clears saved commands.",
+  PRAT_COMMAND_HISTORY = "Prat currently saves slash-command history.",
+  GAME_ALERTS_DESC = "Use Glassy's background and font for achievement, loot, and other game alerts. Turn off to restore Blizzard's appearance.",
+  BNET_NOTIFICATIONS_DESC = "Use Glassy's background and font for Battle.net notifications. Turn off to restore Blizzard's appearance.",
+  SHARED_APPEARANCE = "Shared appearance",
+  BLIZZARD_EDIT_MODE_DESC = "Move chat, notifications, and voice indicators and adjust chat settings in the game's Edit Mode.",
+  BLIZZARD_EDIT_MODE = "Blizzard Edit Mode",
+  ORIGINAL_CHANNEL_LABEL = "Use original channel label",
+  CUSTOM_SHORT_NAME_DESC = "Enter the text that goes inside the brackets. Leave blank for Glassy's default abbreviation.",
+  CUSTOM_SHORT_NAME = "Custom short label",
+  CHANNEL_TO_EDIT = "Channel to edit",
+  GUILD_LABEL = "Guild",
+  INCOMING_BNET_WHISPER = "Incoming Battle.net whisper",
+  INCOMING_WHISPER = "Incoming whisper",
+  INSTANCE_LABEL = "Instance",
+  INSTANCE_LEADER = "Instance leader",
+  OFFICER_LABEL = "Officer",
+  OUTGOING_BNET_WHISPER = "Outgoing Battle.net whisper",
+  OUTGOING_WHISPER = "Outgoing whisper",
+  PARTY_LABEL = "Party",
+  PARTY_LEADER = "Party leader",
+  RAID_LABEL = "Raid",
+  RAID_LEADER = "Raid leader",
+  RAID_WARNING = "Raid warning",
+  SAY_LABEL = "Say",
+  YELL_LABEL = "Yell",
+  CHANNEL_ABBREVIATIONS = "Channel abbreviations",
+  SHORT_CHANNEL_NAMES_DESC = "Use compact chat labels such as [Y], [P], and [1].",
+  SHORT_CHANNEL_NAMES = "Short channel names",
+  SHORT_EDIT_BOX_CHANNELS_DESC = "Use the same labels in the edit box, such as [2]: instead of [2. General]:. Whispers keep the full label.",
+  SHORT_EDIT_BOX_CHANNELS = "Abbreviate in edit box",
+  CLASS_ICONS_DESC = "Show a class icon before player names when available.",
+  CLASS_ICONS = "Class icons",
+  KEEP_NAME_BRACKETS_DESC = "Keep Blizzard's brackets around formatted player names.",
+  SHOW_PLAYER_LEVELS_DESC = "Show player levels when available.",
+  RACE_ICONS_DESC = "Show a race icon before player names when available.",
+  RACE_ICONS = "Race icons",
+  SHOW_RAID_SUBGROUPS_DESC = "Show the sender's subgroup in raid and instance chat while you are in the same raid.",
+  EMOTES_DISPLAY_DESC = "Display smileys and codes such as :smile: as icons. Other players receive the original text.",
+  FIRST_NAMES_ONLY_DESC = "Shorten multi-word player names in chat. Player links still use the full name.",
+  FIRST_NAMES_ONLY = "First names only",
+  FORMAT_PLAYER_NAMES_DESC = "Show player names in their class color.",
+  FORMAT_PLAYER_NAMES = "Format player names",
+  HIGHLIGHT_GUILD_TAGS_DESC = "Highlight text in angle brackets, such as <Guild Name>.",
+  HIGHLIGHT_PLAYER_MENTIONS_DESC = "Highlight mentions of your character.",
+  CHAT_FORMATTING = "Chat formatting",
+  INVITE_LINKS_DESC = "Alt-click a player name or click an invite tag to invite that player.",
+  INVITE_LINKS = "Invite links",
+  LINK_ICONS_DESC = "Show icons for items, spells, and achievements, with details for equipment.",
+  LINK_ICONS = "Link icons",
+  CLICKABLE_URLS_DESC = "Click an address in chat to open it in the copy window.",
+  CLICKABLE_URLS = "Clickable URLs",
+  LINKS_TOOLTIPS = "Links and tooltips",
+  TOP_FADE_DESC = "Fade older messages as they move past the top edge while viewing the latest chat. Scrollback stays fully visible.\nDefault: off",
+  TOP_FADE = "Fade at the top",
+  FILTER_BLOCKED_PHRASES = "Filter blocked phrases",
+  FILTERING = "Filtering",
+  DATE_SEPARATORS_DESC = "Label each day in Glassy's restored chat history after login or reload.",
+  DATE_SEPARATORS = "Date separators",
+  SAVE_CHAT_HISTORY_DESC = "Save recent chat per character. If Prat restores your chat, Glassy still saves a copy for when you switch.",
+  SAVE_CHAT_HISTORY = "Save chat history",
+  SCROLLBACK_KEPT_DESC = "Number of recent messages kept per tab for copying and saved history. Glassy keeps up to 128 rendered messages for on-screen scrolling.\nDefault: ",
+  CLICKABLE_TIMESTAMPS_DESC = "Click a timestamp to copy its message. Shift-click to insert it in chat.\nDefault: Disabled",
+  TIME_FORMAT = "Time format",
+  PRAT_CONTROLS_TIMESTAMPS = "Prat currently controls timestamps.",
+  SHOW_TIMESTAMPS_SHORT_DESC = "Show timestamps on new and retained messages. Enabling this turns off WoW's timestamps.",
+  SHORTCUT_ALT_KEY = "Alt + key",
+  SHORTCUT_CLICK_LINK = "Shift-click a quest or item",
+  SHORTCUT_CLICK_TAB = "Shift-click a chat tab",
+  SHORTCUT_CLICK_NAME = "Alt-click a player name",
+  SHORTCUT_INVITE = "Invite the character to your group.",
+  LOCKDOWN_UNAVAILABLE = "Unavailable during Blizzard's chat messaging lockdown.",
+  CHAT_ACTIONS = "Chat actions",
+  CLASS_ACCENT_DESC = "Use your character's class color for the selected tab accent.",
+  CLASS_ACCENT = "Class color accent",
+  TAB_ANIMATION_DESC = "Slide the highlight from the previous tab or grow it from the center of the newly selected tab.",
+  TAB_ANIMATION = "Selected tab animation",
+  TAB_STYLE_DESC = "Choose the appearance of the chat tabs.",
+  TAB_STYLE = "Tab style",
+  TAB_BEHAVIOR = "Tab behavior",
+  CHAT_BUTTONS_DESC = "Show the game's Social, Channels, Voice, and chat menu buttons alongside the tabs where the client provides them.",
+  SHOW_CHAT_BUTTONS = "Show chat buttons",
+  BUTTON_COLOR_DESC = "Set the Glassy buttons' color and opacity. Uses the tab label color by default.",
+  BUTTON_HOVER_COLOR_DESC = "Set the highlight color and opacity. Uses the tab hover label color by default.",
+  BUTTON_POSITION = "Button position",
+  BUTTON_STYLE_DESC = "Choose Glassy's styling or the game's artwork. Default: Glassy.",
+  CHAT_BUTTONS = "Chat buttons",
+  LAYOUT_LABEL = "Layout",
+  TAB_ALIGNMENT = "Tab alignment",
+  TAB_BAR_POSITION = "Tab bar position",
+  TAB_GAP_DESC = "Adds space between the tab bar and the messages.\nDefault: ",
+  TAB_GAP = "Gap from messages",
+  PRESET_DESC = "Add a dedicated tab and keep General's filters.",
+  PRESET_CREATE = "Create %s tab",
+  PRESETS_LABEL = "Presets",
+  PRESET_CLIENT_UNAVAILABLE = "Chat tab creation is unavailable on this client.",
+  PRESET_EXISTS = "A dedicated %s tab already exists.",
+  PRESET_CREATED = "%s tab created. General's filters are unchanged.",
+  PRESET_COMBAT = "Available after combat.",
+  PRESET_NO_WINDOWS = "No free chat windows. Close a custom tab first.",
+  PRESET_CREATE_FAILED = "The game could not create the chat tab.",
+  PRESET_CONFIGURE_FAILED = "The game could not configure the new chat tab.",
+  PRESET_PARTIAL = "The game could not configure the new chat tab. Check its chat settings.",
+  DEDICATED_WHISPERS_DESC = "Read and reply to character and Battle.net whispers in a separate inbox. Restricted messages stay in game chat. Default: off.",
+  DEDICATED_WHISPERS = "Dedicated whisper windows",
+  KEEP_WHISPER_TABS_DEDICATED_DESC = "Reopen character whisper tabs with their last 100 messages after a reload or login. Applies when dedicated windows are off. Default: on.",
+  INBOX_BUTTON_COLOR_DESC = "Set the whisper inbox icon and unread count color and opacity. Uses the tab label color by default.",
+  WHISPER_AUTO_OPEN_DESC = "Open a conversation for a new whisper without focusing the reply box. Default: off.",
+  WHISPER_AUTO_OPEN = "Open on incoming whisper",
+  WHISPER_BUBBLES_DESC = "Show incoming and outgoing messages in separate left and right bubbles. Default: off.",
+  WHISPER_ALERT_SOUND_DESC = "Play an extra notification sound for incoming dedicated whispers. Default: off.",
 }
 
 local translations = {}
 local replacements = {}
+local isTranslation = {}
 local sourceToId = {}
 
 for id, source in pairs(english) do
@@ -347,7 +564,8 @@ local function rebuildReplacements()
   replacements = {}
   for id, translated in pairs(translations) do
     local source = english[id]
-    if source and source ~= translated then
+    -- IDs ending in _LABEL are short words such as "Off", which would garble longer text that contains them.
+    if source and source ~= translated and string.sub(id, -6) ~= "_LABEL" then
       replacements[#replacements + 1] = {source, translated}
     end
   end
@@ -364,6 +582,7 @@ function Core:RegisterTranslations(locale, values)
   for id, value in pairs(values) do
     if english[id] and type(value) == "string" and value ~= "" then
       translations[id] = value
+      isTranslation[value] = true
     end
   end
   rebuildReplacements()
@@ -381,26 +600,44 @@ function Core:RegisterCompactTranslations(locale, values, describe)
     if values[id] == nil and string.sub(id, -5) == "_DESC" then
       local label = values[string.sub(id, 1, -6)]
       values[id] = describe(label)
+      -- The settings append the default value to these descriptions.
+      if string.find(english[id], "\nDefault: $") then values[id] = values[id]..(values.DEFAULT_VALUE or "\n") end
     end
   end
 
   self:RegisterTranslations(locale, values)
 end
 
-local function replacePlain(text, source, replacement)
-  local output = {}
-  local start = 1
+-- Only whole words match, so "Color" leaves Prat's ChannelColorMemory alone.
+local function findWords(text, source, start)
   while true do
     local first, last = string.find(text, source, start, true)
-    if first == nil then
-      output[#output + 1] = string.sub(text, start)
-      break
-    end
-    output[#output + 1] = string.sub(text, start, first - 1)
-    output[#output + 1] = replacement
-    start = last + 1
+    if first == nil then return end
+    -- A color code right before the word is not part of it.
+    local before = string.gsub(string.gsub(string.sub(text, 1, first - 1), "|c%x%x%x%x%x%x%x%x$", ""), "|r$", "")
+    local joinedLeft = string.find(source, "^%w") and string.find(before, "%w$")
+    local joinedRight = string.find(source, "%w$") and string.find(string.sub(text, last + 1, last + 1), "%w")
+    if not joinedLeft and not joinedRight then return first, last end
+    start = first + 1
   end
-  return table.concat(output)
+end
+
+-- Splits every untranslated part of the text around the source. Finished parts stay as they are, so a shorter entry
+-- cannot rewrite a name that a longer translation keeps in English.
+local function replaceParts(parts, source, replacement)
+  local output = {}
+  for _, part in ipairs(parts) do
+    local start = 1
+    while not part.done do
+      local first, last = findWords(part.text, source, start)
+      if first == nil then break end
+      output[#output + 1] = {text = string.sub(part.text, start, first - 1)}
+      output[#output + 1] = {text = replacement, done = true}
+      start = last + 1
+    end
+    output[#output + 1] = start == 1 and part or {text = string.sub(part.text, start)}
+  end
+  return output
 end
 
 function Core:Localize(text)
@@ -412,12 +649,16 @@ function Core:Localize(text)
   if exactId then
     return translations[exactId] or text
   end
+  -- Localized again, a finished translation would lose names such as "Prat History" that it keeps on purpose.
+  if isTranslation[text] then return text end
 
-  local localized = text
+  local parts = {{text = text}}
   for _, pair in ipairs(replacements) do
-    localized = replacePlain(localized, pair[1], pair[2])
+    if string.find(text, pair[1], 1, true) then parts = replaceParts(parts, pair[1], pair[2]) end
   end
-  return localized
+  local output = {}
+  for index, part in ipairs(parts) do output[index] = part.text end
+  return table.concat(output)
 end
 
 function Core:GetLocalizationCoverage()

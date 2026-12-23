@@ -1,5 +1,6 @@
 local Core = unpack(select(2, ...))
 local TabPresets = Core:GetModule("TabPresets")
+local L = function(text) return Core:Localize(text) end
 
 local PRESETS = {
   guild = {name = "Guild", groups = {"GUILD", "OFFICER", "GUILD_ACHIEVEMENT"}},
@@ -60,7 +61,7 @@ function TabPresets:GetUnavailableReason(key)
     or not _G.ChatTypeGroup or not _G.ChatTypeGroup[preset.groups[1]] then
     return "Chat tab creation is unavailable on this client."
   end
-  if findDedicated(preset) then return "A dedicated "..preset.name.." tab already exists." end
+  if findDedicated(preset) then return string.format(L("A dedicated %s tab already exists."), L(preset.name)) end
   if not hasFreeWindow() then return "No free chat windows. Close a custom tab first." end
 end
 
@@ -108,14 +109,14 @@ function TabPresets:Create(key)
     self.status = "The game could not configure the new chat tab. Check its chat settings."
     return false, self.status
   end
-  self.status = preset.name.." tab created. General's filters are unchanged."
+  self.status = string.format(L("%s tab created. General's filters are unchanged."), L(preset.name))
   return true, frame
 end
 
 function TabPresets:GetOptions()
   local function action(key, order)
     return {
-      name = "Create "..PRESETS[key].name.." tab",
+      name = string.format(L("Create %s tab"), L(PRESETS[key].name)),
       type = "execute",
       order = order,
       desc = function () return self:GetUnavailableReason(key) or "Add a dedicated tab and keep General's filters." end,

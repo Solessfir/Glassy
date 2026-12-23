@@ -1,6 +1,7 @@
 -- Run from the repository root with Lua 5.1.
 local module = {}
-local core = {GetModule = function (_, name) assert(name == "TabPresets"); return module end}
+local core = {GetModule = function (_, name) assert(name == "TabPresets"); return module end,
+  Localize = function (_, text) return text end}
 local combat, denied, opens = false, false, 0
 NUM_CHAT_WINDOWS, GUILD, PARTY = 5, "Guilde", "Groupe"
 ChatTypeGroup = {}

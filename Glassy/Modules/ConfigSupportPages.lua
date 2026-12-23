@@ -59,8 +59,8 @@ local function getEnabledPratModules(moduleNames, chatFeatures)
 end
 
 local function getPratChatModules()
-  return "Prat currently supplies these features: "..table.concat(getEnabledPratModules(PRAT_CHAT_MODULES, true), ", ")..".\n\n"..
-    "Disable the matching Prat modules and reload to use Glassy's settings under Messages."
+  return L("Prat currently supplies these features:").." "..table.concat(getEnabledPratModules(PRAT_CHAT_MODULES, true), ", ")..".\n\n"..
+    L("Disable the matching Prat modules and reload to use Glassy's settings under Messages.")
 end
 
 local function getElvUIEngine()
@@ -117,7 +117,7 @@ local function getShortcutOptions()
               "|cffffd100Ctrl+K|r  Delete from the cursor to the end.\n\n"..
               "|cffffd100Ctrl+Y|r  Insert the text last removed by Ctrl+U or Ctrl+K.\n\n"..
               "|cffffd100Ctrl+A / C / X / V|r  Select all / copy / cut / paste.\n\n"..
-              "|cffffd100Ctrl+U / K / Y|r are unavailable during Blizzard's chat messaging lockdown.",
+              "|cffffd100Ctrl+U / K / Y|r  Unavailable during Blizzard's chat messaging lockdown.",
           },
         },
       },
@@ -236,6 +236,7 @@ local function getCompatibilityOptions()
         args = {
           details = {
             name = getPratChatModules,
+            nameLocalized = true,
             type = "description",
             order = 1,
           },
