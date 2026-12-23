@@ -86,6 +86,9 @@ local function getChannelOptions()
     args = {
       shortChannelNames = chatOption("shortChannelNames", "Short channel names",
         "Use compact chat labels such as [Y], [P], and [1].", 1, "ChannelNames"),
+      shortEditBoxChannels = chatOption("shortEditBoxChannels", "Abbreviate in edit box",
+        "Use the same labels in the edit box, such as [2]: instead of [2. General]:. Whispers keep the full label.",
+        1.5, "ChannelNames", "shortChannelNames"),
       channelToEdit = {
         name = "Channel to edit",
         type = "select",

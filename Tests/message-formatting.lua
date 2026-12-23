@@ -208,6 +208,23 @@ for kind, native in pairs({BN_WHISPER = bnPlayer.." whispers: hello", BN_WHISPER
   assert(module:Format(native) == "[BN] "..bnPlayer..": hello", "Battle.net opt-in preserves protected player data")
   profile.channelFullNames[kind], profile.channelShortLabels[kind] = true, nil
 end
+assert(not module:GetEditBoxLabel("CHANNEL", 2), "Edit box abbreviations are opt-in")
+profile.shortEditBoxChannels = true
+assert(module:GetEditBoxLabel("CHANNEL", 2) == "2" and module:GetEditBoxLabel("GUILD") == "G")
+profile.channelShortLabels.CHANNEL2 = "Trade"
+assert(module:GetEditBoxLabel("CHANNEL", "2") == "Trade", "The edit box uses custom labels")
+profile.channelFullNames.CHANNEL2 = true
+assert(not module:GetEditBoxLabel("CHANNEL", 2), "The edit box respects original labels")
+profile.channelFullNames.CHANNEL2, profile.channelShortLabels.CHANNEL2 = nil, nil
+for _, kind in ipairs({"WHISPER", "BN_WHISPER", "EMOTE", SECRET}) do
+  assert(not module:GetEditBoxLabel(kind), "Whispers, emotes and protected types keep the native header")
+end
+assert(not module:GetEditBoxLabel("CHANNEL", SECRET) and not module:GetEditBoxLabel("CHANNEL", 0))
+profile.shortChannelNames = false
+assert(not module:GetEditBoxLabel("GUILD"), "The master toggle disables edit box labels")
+profile.shortChannelNames, enabled.ChannelNames = true, true
+assert(not module:GetEditBoxLabel("GUILD"), "Prat controls edit box labels too")
+enabled.ChannelNames, profile.shortEditBoxChannels = nil, nil
 profile.channelShortLabels.YELL = "Custom"
 profile.shortChannelNames = false
 assert(module:Format(player.." yells: hello") == player.." yells: hello", "The master toggle disables custom labels")

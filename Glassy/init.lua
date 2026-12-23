@@ -202,6 +202,7 @@ Core.defaults = {
     saveChatHistory = true,
     chatHistoryDateSeparators = false,
     shortChannelNames = true,
+    shortEditBoxChannels = false,
     channelShortLabels = {["*"] = ""},
     channelFullNames = {["*"] = false, BN_WHISPER = true, BN_WHISPER_INFORM = true},
     highlightPlayerMentions = true,

@@ -158,11 +158,55 @@ function EditBoxMixin:CreateEmotePicker()
   end
 end
 
+local function readable(value)
+  return not _G.canaccessvalue or _G.canaccessvalue(value)
+end
+
+-- Follows Blizzard's own rule of cutting off a header wider than half the box.
+function EditBoxMixin:SetHeaderText(text)
+  local header, suffix = self.header, self.headerSuffix
+  header:SetWidth(0)
+  header:SetText(text)
+  local width, limit = header:GetStringWidth(), self:GetWidth() / 2
+  local tooWide = readable(width) and width > limit
+  if tooWide then header:SetWidth(limit) end
+  if suffix then suffix:SetShown(tooWide) end
+  if self.glassyApplyTextInsets then self.glassyApplyTextInsets() end
+end
+
+function EditBoxMixin:ShortenHeader()
+  local label = Core:GetModule("MessageFormatting"):GetEditBoxLabel(self:GetChatType(), self:GetChannelTarget())
+  if not label then
+    self.glassyShortHeader = nil
+    return
+  end
+  local text = self.header:GetText()
+  if not readable(text) then
+    self.glassyNativeHeader = nil
+  elseif text ~= self.glassyShortHeader then
+    -- Blizzard's header update can call itself, so the hook may see a header that is already short.
+    self.glassyNativeHeader = text
+  end
+  self.glassyShortHeader = "["..label.."]: "
+  self:SetHeaderText(self.glassyShortHeader)
+end
+
+-- Calling Blizzard's UpdateHeader from here would taint the chat type, so put its last text back instead.
+function EditBoxMixin:RefreshShortHeader()
+  if self.glassyShortHeader and self.glassyNativeHeader then
+    self:SetHeaderText(self.glassyNativeHeader)
+  end
+  self:ShortenHeader()
+end
+
 function EditBoxMixin:InitGlassyAppearance()
+  self.glassyHooks:SecureHook(self, "UpdateHeader", function () self:ShortenHeader() end)
+  self:ShortenHeader()
   self.glassyHooks:SecureHook(self.header, "SetTextColor", function () self:UpdateGlassyStyle() end)
   self:UpdateEmotePicker()
   Core:Subscribe(Constants.EVENTS.UPDATE_CONFIG, function (key)
     if key == "emotePickerEnabled" or key == "emojiDisplay" then self:UpdateEmotePicker() end
+    if key == "messageFormatting" then self:RefreshShortHeader() end
     if key == "editBoxStyle" then
       self:UpdateGlassyBackground()
       self:UpdateMessageSeparator()

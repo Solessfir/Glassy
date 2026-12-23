@@ -236,6 +236,17 @@ local function channelLabel(kind, profile, fallback)
   return fallback or SHORT_CHANNELS[kind]
 end
 
+-- Whispers and emotes keep the native header because it names the recipient or the player.
+function Formatting:GetEditBoxLabel(kind, channel)
+  local profile = Core.db.profile
+  if not profile.shortChannelNames or not profile.shortEditBoxChannels or Core:IsPratModuleEnabled("ChannelNames")
+    or not plainString(kind) or kind == "WHISPER" or kind == "BN_WHISPER" then return end
+  if kind ~= "CHANNEL" then return channelLabel(kind, profile) end
+  local number = readable(channel) and tonumber(channel)
+  if not number or number < 1 then return end
+  return channelLabel("CHANNEL"..number, profile, tostring(number))
+end
+
 local function channelText(data, shown, profile)
   local kind, number = data:match("^channel:([^:]+):?(%d*)")
   if not kind then return shown end

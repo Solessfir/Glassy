@@ -283,6 +283,21 @@ function EditBoxMixin:HookClassicVisibility()
   end, true)
 end
 
+-- Nil while the client protects the header text.
+function EditBoxMixin:GetHeaderWidth()
+  local header, suffix = self.header, self.headerSuffix
+  local canAccess = _G.canaccessvalue
+  local width = header:GetStringWidth()
+  if canAccess and not canAccess(width) then return end
+  -- A header that is cut off has a fixed width and is followed by the suffix.
+  if suffix and suffix:IsShown() then
+    local cutWidth, suffixWidth = header:GetWidth(), suffix:GetWidth()
+    if canAccess and not (canAccess(cutWidth) and canAccess(suffixWidth)) then return end
+    return cutWidth + suffixWidth
+  end
+  return width
+end
+
 function EditBoxMixin:Init(parent, useParentWidth)
   self.glassyEditBoxInitialized = true
   -- Hide default styling
@@ -332,8 +347,8 @@ function EditBoxMixin:Init(parent, useParentWidth)
   self:SetHeight(self.header:GetLineHeight() + Ypadding * 2)
 
   local function applyTextInsets()
-    local headerWidth = self.header:GetStringWidth()
-    if _G.canaccessvalue and not _G.canaccessvalue(headerWidth) then return end
+    local headerWidth = self:GetHeaderWidth()
+    if not headerWidth then return end
     Ypadding = self.header:GetLineHeight() * getVerticalPadding()
     self.glassyHooks.hooks[self].SetTextInsets(
       self,

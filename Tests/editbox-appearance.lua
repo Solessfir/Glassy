@@ -136,6 +136,33 @@ assert(edit.alpha == 1 and not edit.glassyRestoringAlpha, "Focused input stayed 
 edit.focus = false
 edit:SetAlpha(0.2)
 assert(edit.alpha == 0.2, "Unfocused input blocked another addon's fade")
+
+local label = "2"
+processing.GetEditBoxLabel = function () return label end
+function edit:GetChatType() return "CHANNEL" end
+function edit:GetChannelTarget() return 2 end
+edit.headerSuffix = node()
+function edit.header:SetText(text) self.text = text end
+function edit.header:GetText() return self.text end
+function edit.header:GetStringWidth() return #self.text * 6 end
+local native = "[2. General - Western Plaguelands]: "
+edit.header:SetText(native)
+edit:ShortenHeader()
+edit:ShortenHeader()
+assert(edit.header.text == "[2]: " and edit.header.width == 0 and not edit.headerSuffix.shown)
+assert(edit:GetHeaderWidth() == #"[2]: " * 6)
+label = "Trade"
+edit:RefreshShortHeader()
+assert(edit.header.text == "[Trade]: ", "A changed label did not update the open box")
+label = nil
+edit:RefreshShortHeader()
+assert(edit.header.text == native, "Turning abbreviations off did not restore Blizzard's header")
+assert(edit.header.width == edit.width / 2 and edit.headerSuffix.shown, "A long restored header was not cut off")
+edit.headerSuffix:SetWidth(8)
+assert(edit:GetHeaderWidth() == edit.width / 2 + 8, "Typed text would overlap the suffix of a header that is cut off")
+edit.header:SetText("Tell Mira: ")
+edit:RefreshShortHeader()
+assert(edit.header.text == "Tell Mira: ", "A stale header replaced a newer one")
 canaccessvalue = function () return false end
 edit.focus = true
 edit:RestoreFocusedAlpha()

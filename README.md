@@ -136,6 +136,7 @@ Use `/gl` to configure:
 - Edit-box style and position. Find **Emote picker** and player-name completion under **Edit box → Typing**.
 - Tab appearance and position, class-color accents, optional native chat buttons, unread counts, kept whisper tabs, and Combat Log layout.
 - Timestamp format, color, clicks, and per-window controls under **Messages → Timestamps**.
+- Channel labels under **Messages → Channel abbreviations**. Turn on **Abbreviate in edit box** to use them while typing too.
 - Name brackets, levels, raid subgroup numbers, and separate name and guild highlights under **Messages → Chat formatting**.
 - **Date separators** under **Messages → History**. They appear after Glassy restores history on login or reload.
 - **Messages → Chat alerts and sounds** offers alerts for your name or custom words, an on-screen popup, and sounds by chat type or numbered channel. These apply to live messages.
